@@ -1,0 +1,12 @@
+"use client";
+
+import { createContext, useContext } from "react";
+import type { Product } from "@/data/products";
+
+const Ctx = createContext<Product[]>([]);
+
+export function ProductsProvider({ products, children }: { products: Product[]; children: React.ReactNode }) {
+  return <Ctx.Provider value={products}>{children}</Ctx.Provider>;
+}
+
+export const useProducts = () => useContext(Ctx);
